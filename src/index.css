@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --terracotta-500: #D66A2C;
+    --olive-500: #819A52;
+    --paper: #FBF6EB;
+    --ink: #2A2520;
+    --ink-soft: #5C544A;
+    --azulejo: #2C6B8A;
+    --saffron: #F4A742;
+    --burgundy: #7B2E2E;
+  }
+
+  [data-theme="dark"] {
+    --paper: #1A1612;
+    --ink: #FBF6EB;
+    --ink-soft: #C9BFB2;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    @apply bg-cream-100 text-ink min-h-screen;
+  }
+
+  [data-theme="dark"] body {
+    background-color: #1A1612;
+    color: #FBF6EB;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .spanish-text {
+    font-family: 'Lora', Georgia, serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-lg shadow-card border border-cream-200 p-4;
+  }
+
+  [data-theme="dark"] .card {
+    @apply bg-neutral-900 border-neutral-800;
+  }
+
+  .btn-primary {
+    @apply bg-terracotta-500 hover:bg-terracotta-600 text-white font-medium px-5 py-2.5 rounded-md transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-cream-100 hover:bg-cream-200 text-ink font-medium px-5 py-2.5 rounded-md border border-cream-300 transition-colors;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-cream-200 text-ink-soft font-medium px-4 py-2 rounded-md transition-colors;
+  }
+
+  .btn-olive {
+    @apply bg-olive-500 hover:bg-olive-600 text-white font-medium px-5 py-2.5 rounded-md transition-colors;
+  }
+
+  .progress-bar {
+    @apply h-2 rounded-full bg-cream-200 overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  .nav-link {
+    @apply flex flex-col items-center gap-1 px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-cream-100 transition-colors text-xs font-medium;
+  }
+
+  .nav-link.active {
+    @apply text-terracotta-600 bg-terracotta-50;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold text-ink-soft uppercase tracking-wider;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-terracotta {
+    @apply badge bg-terracotta-100 text-terracotta-700;
+  }
+
+  .badge-olive {
+    @apply badge bg-olive-100 text-olive-700;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-50 text-blue-700;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

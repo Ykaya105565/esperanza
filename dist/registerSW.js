@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/esperanza/sw.js', { scope: '/esperanza/' })})}
